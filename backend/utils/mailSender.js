@@ -22,6 +22,7 @@ const mailSender = async (email, title, body) => {
     }
     catch (error) {
         console.log('Error while sending mail (mailSender) - ', email);
+        console.error(error.message);
     }
 }
 

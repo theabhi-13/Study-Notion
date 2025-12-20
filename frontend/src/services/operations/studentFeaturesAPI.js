@@ -47,7 +47,7 @@ export async function buyCourse(token, coursesId, userDetails, navigate, dispatc
             throw new Error(orderResponse.data.message);
         }
 
-        const RAZORPAY_KEY = import.meta.env.VITE_APP_RAZORPAY_KEY;
+        const RAZORPAY_KEY = import.meta.env.VITE_RAZORPAY_KEY;
         // console.log("RAZORPAY_KEY...", RAZORPAY_KEY);
 
         // options

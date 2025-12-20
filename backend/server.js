@@ -5,7 +5,7 @@ const app = express();
 const fileUpload = require('express-fileupload');
 const cookieParser = require('cookie-parser');
 const cors = require('cors');
-require('dotenv').config();
+
 
 // connection to DB and cloudinary
 const { connectDB } = require('./config/database');
@@ -16,6 +16,7 @@ const userRoutes = require('./routes/user');
 const profileRoutes = require('./routes/profile');
 const paymentRoutes = require('./routes/payments');
 const courseRoutes = require('./routes/course');
+require("dotenv").config();
 
 
 // middleware 
