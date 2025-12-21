@@ -41,9 +41,12 @@ app.use(
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-    console.log(`Server Started on PORT ${PORT}`);
-});
+if (process.env.NODE_ENV !== 'production') {
+    app.listen(PORT, () => {
+        console.log(`Server Started on PORT ${PORT}`);
+    });
+}
+
 
 // connections
 connectDB();
@@ -68,3 +71,5 @@ app.get('/', (req, res) => {
     <p>Everything is OK</p>
     </div>`);
 })
+
+module.exports = app;
