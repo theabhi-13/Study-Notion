@@ -264,3 +264,38 @@ Utilized several React hooks for efficient state management and dynamic behavior
 
 
  
+
+<hr/>
+
+## Deployment Guide 🚀
+
+### 1. Environment Configuration
+
+This project requires environment variables to certain services (MongoDB, Cloudinary, Razorpay, etc.). 
+We have provided example files to get you started:
+
+- **Backend**: `backend/.env.example` -> Rename to `.env` and fill in your secrets.
+- **Frontend**: `frontend/.env.example` -> Rename to `.env` and fill in your API URL and keys.
+
+### 2. Backend Deployment (Node.js/Express)
+
+You can deploy the backend to any Node.js hosting provider (Render, Railway, Heroku, AWS, etc.).
+
+1. **Build Step**: `npm install`
+2. **Start Command**: `npm start`
+3. **Environment Variables**: ensure you add all variables from `backend/.env.example` to your hosting provider's environment configuration.
+    - `CORS_ORIGIN`: Set this to your **frontend deployed URL** (e.g., `https://studynotion-frontend.vercel.app`).
+
+### 3. Frontend Deployment (React/Vite)
+
+The frontend is a static React site built with Vite. It can be easily deployed to Vercel, Netlify, or AWS Amplify.
+
+1. **Build Command**: `npm run build`
+2. **Output Directory**: `dist`
+3. **Environment Variables**:
+    - `VITE_BASE_URL`: Set this to your **deployed backend URL** (e.g., `https://studynotion-backend.onrender.com/api/v1`).
+    - `VITE_RAZORPAY_KEY`: Your Razorpay Key ID.
+
+### 4. Database (MongoDB)
+
+Ensure your MongoDB Atlas cluster allows connections from anywhere (`0.0.0.0/0`) or whitelist your deployment provider's IP addresses.

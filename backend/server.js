@@ -27,7 +27,7 @@ app.use(cookieParser());
 app.use(
     cors({
         // origin: 'http://localhost:5173', // frontend link
-        origin: "*",
+        origin: process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(',') : "*",
         credentials: true
     })
 );
