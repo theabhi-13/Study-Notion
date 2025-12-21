@@ -36,6 +36,24 @@ const courseNames = [
     "Java Programming for Beginners", "C++ System Programming", "Ethical Hacking Course"
 ];
 
+const courseImageMap = {
+    "Complete Web Development Bootcamp": "https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+    "React JS Masterclass": "https://images.unsplash.com/photo-1633356122544-f134324a6cee?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+    "Angular for Beginners": "https://images.unsplash.com/photo-1561736778-92e52a7769ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+    "Node JS Advanced Concepts": "https://images.unsplash.com/photo-1627398242454-45a1465c2479?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+    "Python for Data Science": "https://images.unsplash.com/photo-1526379095098-d400fd0bf935?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+    "Machine Learning A-Z": "https://images.unsplash.com/photo-1555255707-c07a664f6197?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+    "Deep Learning Specialization": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+    "Cyber Security Fundamentals": "https://images.unsplash.com/photo-1614064641938-3bbee52942c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+    "Cloud Computing with AWS": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+    "DevOps Masterclass": "https://images.unsplash.com/photo-1667372393119-c81c0cda1aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+    "UI/UX Design Essentials": "https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+    "Mobile App Development with Flutter": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+    "Java Programming for Beginners": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+    "C++ System Programming": "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+    "Ethical Hacking Course": "https://images.unsplash.com/photo-1563206767-5b1d97289374?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+};
+
 const categoryNames = [
     { name: "Web Development", description: "Learn Web Development" },
     { name: "Artificial Intelligence", description: "Learn AI and ML" },
@@ -117,7 +135,8 @@ const seedData = async () => {
                 instructor: instructor._id,
                 whatYouWillLearn: "Everything you need to know about this topic.",
                 price: price,
-                thumbnail: `https://via.placeholder.com/300/000000/FFFFFF/?text=${courseNames[i].replace(/\s/g, '+')}`,
+                thumbnail: courseImageMap[courseNames[i]] || `https://via.placeholder.com/300/000000/FFFFFF/?text=${courseNames[i].replace(/\s/g, '+')}`,
+
                 category: category._id,
                 tag: ["Education", "Tech", "Programming"],
                 status: "Published",

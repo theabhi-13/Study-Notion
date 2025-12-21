@@ -2,8 +2,10 @@ import React, { useEffect, useState } from "react"
 import { useForm } from "react-hook-form"
 
 import CountryCode from '../../../../data/countrycode.json'
-// import { apiConnector } from "../../../services/apiConnector"
-// import { contactusEndpoint } from "../../../services/apis"
+import { apiConnector } from "../../../services/apiConnector"
+import { contactusEndpoint } from "../../../services/apis"
+import { toast } from "react-hot-toast"
+
 
 
 const ContactUsForm = () => {
@@ -19,17 +21,20 @@ const ContactUsForm = () => {
     // console.log("Form Data - ", data)
     try {
       setLoading(true)
-      // const res = await apiConnector(
-      //   "POST",
-      //   contactusEndpoint.CONTACT_US_API,
-      //   data
-      // )
-      // console.log("Email Res - ", res)
+      const res = await apiConnector(
+        "POST",
+        contactusEndpoint.CONTACT_US_API,
+        data
+      )
+      console.log("Email Res - ", res)
       setLoading(false)
+      toast.success("Message Sent Successfully")
     } catch (error) {
       console.log("ERROR WHILE CONATACT US  - ", error.message)
       setLoading(false)
+      toast.error("Could Not Send Message")
     }
+
   }
 
   useEffect(() => {
@@ -68,7 +73,7 @@ const ContactUsForm = () => {
             </span>
           )}
         </div>
-        
+
         <div className="flex flex-col gap-2 lg:w-[48%]">
           <label htmlFor="lastname" className="lable-style">
             Last Name
