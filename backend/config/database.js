@@ -3,6 +3,13 @@ require('dotenv').config();
 
 
 exports.connectDB = () => {
+    // Debugging: Log the database URL status (hide password)
+    const url = process.env.MONGODB_URL;
+    console.log("DB URL exists:", !!url);
+    if (url) {
+        console.log("DB URL starts with:", url.substring(0, 15) + "...");
+    }
+
     mongoose.connect(process.env.MONGODB_URL, {
         useNewUrlParser: true,
         useUnifiedTopology: true
