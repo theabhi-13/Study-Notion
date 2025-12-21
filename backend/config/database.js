@@ -12,8 +12,8 @@ exports.connectDB = () => {
         })
         .catch(error => {
             console.log(`Error while connecting server with Database`);
-            console.log(error);
-            process.exit(1);
+            console.error(error);
+            // process.exit(1); // Do not exit process in Vercel
         })
 };
 
