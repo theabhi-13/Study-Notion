@@ -10,7 +10,7 @@ exports.connectDB = () => {
         console.log("DB URL starts with:", url.substring(0, 15) + "...");
     }
 
-    mongoose.connect(process.env.MONGODB_URL, {
+    return mongoose.connect(process.env.MONGODB_URL, {
         useNewUrlParser: true,
         useUnifiedTopology: true
     })
@@ -21,6 +21,7 @@ exports.connectDB = () => {
             console.log(`Error while connecting server with Database`);
             console.error(error);
             // process.exit(1); // Do not exit process in Vercel
+            throw error;
         })
 };
 
